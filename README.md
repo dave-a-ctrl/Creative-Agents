@@ -6,6 +6,10 @@ I used Codex and Claude to build a multi-agent workflow for design and publishin
 
 [Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl) · [Local coordinator](coordinator.py) · [Tests](test_coordinator.py)
 
+## An automotive render review
+
+[Why I held back the final render](render-review.md) follows two independent visual reviews and a file check running in parallel. One reviewer scored the new image **11 points below** the production estimate. The key issue was how the depth of field changed the perceived scale of the car.
+
 ## My contribution
 
 I set the handoff between automated layout and my review of a design. The demo uses a copper coupe study to show how a failed layout can be retried while keeping the original design. I review the exact preview before approving delivery.
