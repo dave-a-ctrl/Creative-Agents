@@ -1,5 +1,7 @@
 # Creative agents | Review and recovery
 
+[![Review tests](https://github.com/dave-a-ctrl/Creative-Agents/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/dave-a-ctrl/Creative-Agents/actions/workflows/checks.yml)
+
 I used Codex and Claude to build a multi-agent workflow for design and publishing. The coordinator retries failed steps. I review designs before publication. This repository demonstrates that process with simulated agents.
 
 [Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl) · [Local coordinator](coordinator.py) · [Tests](test_coordinator.py)
