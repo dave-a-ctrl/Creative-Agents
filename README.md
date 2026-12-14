@@ -2,9 +2,42 @@
 
 [![Review tests](https://github.com/dave-a-ctrl/Creative-Agents/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/dave-a-ctrl/Creative-Agents/actions/workflows/checks.yml)
 
-I used Codex and Claude to build a multi-agent workflow for design and publishing. The coordinator retries failed steps. I review designs before publication. This repository demonstrates that process with simulated agents.
+I used Codex and Claude to build a design and publishing workflow. I review the artwork before it goes on sale. The production process below runs in StarNet. The [local exercise](#try-the-local-reconstruction) simulates a layout failure and approval offline.
 
 [Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl) · [Local coordinator](coordinator.py) · [Tests](test_coordinator.py)
+
+## Four agents and one shared queue
+
+The agents run on separate schedules. Each reads the shared queue and picks up eligible work. The arrows show how an item changes state. My approval is a separate check, so a finished design can wait safely between runs.
+
+~~~mermaid
+flowchart TD
+    S[Scout · Research] -->|new| I[Ink · Design and quality review]
+    I -->|upload_pending| U[Keep the finished artwork]
+    U -->|Retry upload next run| I
+    I -->|dropped| D[Stop]
+    I -->|design_ready| R{My visual review}
+    R -->|Wait or reject| H[Hold publication]
+    R -->|Approve| M[Maker · Printify and Etsy]
+    M -->|failed| F[Record reason and investigate]
+    M -->|live| P[Hype · TikTok and Pinterest]
+    P --> L[Posting history]
+~~~
+
+| Agent | Decision or handoff |
+|---|---|
+| Scout | Research product ideas and add candidates to the queue. |
+| Ink | Check anatomy and collection style, choose printing or embroidery, and submit a preview. A failed transfer can reuse the artwork. |
+| Maker | Check my approval, prepare product variants and verify the listing. A failed listing stays out of promotion. |
+| Hype | Choose from live listings and consult the posting history before scheduling social content. |
+
+### Recovery example · Embroidery placement
+
+A design intended for the left chest kept appearing in the center. Retrying publication reused an older draft with the wrong placement. Three isolated draft tests confirmed the provider supported left-chest placement. The draft lookup was corrected and the resulting mockups were checked.
+
+On December 2, 2026, the production log recorded **four approved designs live**. That is a count of designs in this run. One design can appear on several products. The control that mattered here was checking placement on the mockup before accepting the result.
+
+This summary draws on the role specifications and a production log. Prompts, customer data, queue records and service connections stay private. The demo below has its own retry limit and uses a preview hash to illustrate approval of a specific revision.
 
 ## An automotive render review
 
