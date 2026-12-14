@@ -1,6 +1,12 @@
 # Creative agents | Review and recovery
 
-I used Codex and Claude to build a multi-agent workflow for design and publishing. The coordinator retries failed steps. I review designs before publication.
+I used Codex and Claude to build a multi-agent workflow for design and publishing. The coordinator retries failed steps. I review designs before publication. This repository demonstrates that process with simulated agents.
+
+[Portfolio](https://github.com/dave-a-ctrl/dave-a-ctrl) · [Local coordinator](coordinator.py) · [Tests](test_coordinator.py)
+
+## My contribution
+
+I set the handoff between automated layout and my review of a design. The demo uses a copper coupe study to show how a failed layout can be retried while keeping the original design. I review the exact preview before approving delivery.
 
 ~~~mermaid
 flowchart LR
@@ -48,3 +54,7 @@ python -m unittest -v
 
 The first command intentionally raises TimeoutError after three attempts. Other errors stop immediately. The tests cover recovery, retry exhaustion, permanent errors, modified drafts, rejection and approval. Run one review at a time in this single-user demo.
 
+
+## Usage rights
+
+The [MIT license](LICENSE) covers my Python code, tests and original code examples. Documentation, artwork, images and video are excluded from the code license. All rights reserved where applicable. Third-party components retain their own licenses.
